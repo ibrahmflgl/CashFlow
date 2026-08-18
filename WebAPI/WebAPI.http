@@ -1,6 +1,16 @@
 @WebAPI_HostAddress = http://localhost:5236
 
-GET {{WebAPI_HostAddress}}/weatherforecast/
+GET {{WebAPI_HostAddress}}/api/categories/getall
+Accept: application/json
+
+###
+
+GET {{WebAPI_HostAddress}}/api/transactions/getall
+Accept: application/json
+
+###
+
+GET {{WebAPI_HostAddress}}/api/transactions/getbalancesummary
 Accept: application/json
 
 ###

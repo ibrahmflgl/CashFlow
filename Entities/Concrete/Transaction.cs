@@ -1,9 +1,5 @@
 ﻿using Core.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace Entities.Concrete
 {
@@ -17,6 +13,7 @@ namespace Entities.Concrete
         public string Description { get; set; }
         public DateTime CreatedDate { get; set; }
 
-        public Category Category { get; set; }
+        [JsonIgnore]
+        public Category? Category { get; set; }
     }
 }

@@ -1,9 +1,5 @@
 ﻿using Core.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace Entities.Concrete
 {
@@ -14,6 +10,7 @@ namespace Entities.Concrete
         public string Type { get; set; }
         public bool IsActive { get; set; }
 
-        public ICollection<Transaction> Transactions { get; set; }
+        [JsonIgnore]
+        public ICollection<Transaction>? Transactions { get; set; }
     }
 }
