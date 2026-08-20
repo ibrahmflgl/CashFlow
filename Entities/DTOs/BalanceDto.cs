@@ -1,8 +1,6 @@
-using Core.Entities;
-
 namespace Entities.DTOs
 {
-    public class BalanceDto : IDto
+    public class BalanceDto
     {
         public decimal TotalIncome { get; set; }
         public decimal TotalExpense { get; set; }

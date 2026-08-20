@@ -22,5 +22,15 @@ namespace Business.Constants
         public static string CategoryNotActive = "Seçilen kategori aktif değil.";
         public static string CategoryTypeMismatch = "İşlem tipi ile kategori tipi uyuşmuyor.";
         public static string AmountExceedsLimit = "Tek seferde 1.000.000 TL'den fazla işlem yapılamaz.";
+
+        public static string MonthlySummaryCalculated = "Aylık gelir-gider özeti hesaplandı.";
+
+        public static string UserRegistered = "Kayıt başarılı.";
+        public static string UserAlreadyExists = "Bu e-posta ile kayıtlı bir kullanıcı zaten var.";
+        public static string UserNotFound = "Kullanıcı bulunamadı.";
+        public static string UserPassive = "Kullanıcı hesabı pasif.";
+        public static string PasswordError = "Şifre hatalı.";
+        public static string SuccessfulLogin = "Giriş başarılı.";
+        public static string AccessTokenCreated = "Token oluşturuldu.";
     }
 }

@@ -1,7 +1,6 @@
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
-namespace DataAccess.Concrete.EntityFramework
+namespace DataAccess.EntityFramework.Context
 {
     internal static class DbConnectionSettings
     {

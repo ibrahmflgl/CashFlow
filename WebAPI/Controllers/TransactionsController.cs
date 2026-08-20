@@ -1,9 +1,11 @@
 using Business.Apstract;
 using Entities.Concrete;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class TransactionsController : ControllerBase
@@ -79,6 +81,18 @@ namespace WebAPI.Controllers
         public IActionResult GetBalanceSummary()
         {
             var result = _transactionService.GetBalanceSummary();
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+
+            return BadRequest(result);
+        }
+
+        [HttpGet("getmonthlysummary")]
+        public IActionResult GetMonthlySummary(int monthCount = 6)
+        {
+            var result = _transactionService.GetMonthlySummary(monthCount);
             if (result.Success)
             {
                 return Ok(result);

@@ -88,7 +88,7 @@ dotnet build Business/Business.csproj
 
 ## Veritabanı
 
-Bağlantı bilgisi şu an `DataAccess/Concrete/EntityFramework/CashFlowContext.cs` içinde tanımlıdır.
+Bağlantı bilgisi şu an `DataAccess/EntityFramework/Context` ve `WebAPI/appsettings.json` üzerinden yönetilir.
 
 > Geliştirme sırasında bağlantı bilgilerini kaynağa gömmek yerine ileride `appsettings.json` / kullanıcı sırları tercih edilmelidir. Gerçek şifreleri public repo’ya koymayın.
 

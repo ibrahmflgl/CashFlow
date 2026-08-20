@@ -15,5 +15,6 @@ namespace Business.Apstract
         IDataResult<List<Transaction>> GetByCategoryId(int categoryId);
         IDataResult<List<Transaction>> GetByDateRange(DateTime startDate, DateTime endDate);
         IDataResult<BalanceDto> GetBalanceSummary();
+        IDataResult<List<MonthlyBalanceDto>> GetMonthlySummary(int monthCount = 6);
     }
 }

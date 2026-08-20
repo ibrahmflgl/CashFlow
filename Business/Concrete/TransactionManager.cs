@@ -117,6 +117,48 @@ namespace Business.Concrete
             return new SuccessDataResult<BalanceDto>(summary, Messages.BalanceSummaryCalculated);
         }
 
+        public IDataResult<List<MonthlyBalanceDto>> GetMonthlySummary(int monthCount = 6)
+        {
+            if (monthCount < 1)
+            {
+                monthCount = 6;
+            }
+
+            if (monthCount > 24)
+            {
+                monthCount = 24;
+            }
+
+            var today = DateTime.UtcNow.Date;
+            var startMonth = new DateTime(today.Year, today.Month, 1, 0, 0, 0, DateTimeKind.Utc).AddMonths(-(monthCount - 1));
+            var endExclusive = startMonth.AddMonths(monthCount);
+
+            var transactions = _transactionDal.GetAll(t =>
+                t.TransactionDate >= startMonth && t.TransactionDate < endExclusive);
+
+            var culture = new System.Globalization.CultureInfo("tr-TR");
+            var result = new List<MonthlyBalanceDto>();
+
+            for (var i = 0; i < monthCount; i++)
+            {
+                var monthDate = startMonth.AddMonths(i);
+                var monthTransactions = transactions.Where(t =>
+                    t.TransactionDate.Year == monthDate.Year &&
+                    t.TransactionDate.Month == monthDate.Month);
+
+                result.Add(new MonthlyBalanceDto
+                {
+                    Year = monthDate.Year,
+                    Month = monthDate.Month,
+                    MonthLabel = monthDate.ToString("MMM yyyy", culture),
+                    TotalIncome = monthTransactions.Where(t => t.Type == "Income").Sum(t => t.Amount),
+                    TotalExpense = monthTransactions.Where(t => t.Type == "Expense").Sum(t => t.Amount)
+                });
+            }
+
+            return new SuccessDataResult<List<MonthlyBalanceDto>>(result, Messages.MonthlySummaryCalculated);
+        }
+
         private IResult CheckCategoryForTransaction(Transaction transaction)
         {
             var category = _categoryDal.Get(c => c.Id == transaction.CategoryId);

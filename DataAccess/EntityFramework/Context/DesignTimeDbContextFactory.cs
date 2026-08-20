@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace DataAccess.Concrete.EntityFramework
+namespace DataAccess.EntityFramework.Context
 {
     public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<CashFlowContext>
     {
