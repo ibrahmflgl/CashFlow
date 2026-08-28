@@ -141,7 +141,7 @@ dotnet ef database update \
 | Dosya | İçerik |
 |-------|--------|
 | [PROJE_BILGI.md](PROJE_BILGI.md) | Projedeki İngilizce terimlerin Türkçe karşılıkları ve anlamları |
-| [promptlar.md](promptlar.md) | Yeni AI ile çalışırken kullanılacak mimari / disiplin prompt’ları |
+
 
 ---
 
