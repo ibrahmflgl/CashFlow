@@ -13,7 +13,8 @@ namespace DataAccess.EntityFramework.Context
                 .Build();
 
             return configuration.GetConnectionString("CashFlowDb")
-                ?? "Host=localhost;Port=5432;Database=CashFlowDb;Username=postgres;Password=Halil2545";
+                ?? throw new InvalidOperationException(
+                    "CashFlowDb bağlantı dizesi yapılandırılmamış.");
         }
     }
 }

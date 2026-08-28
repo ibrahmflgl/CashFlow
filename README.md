@@ -2,7 +2,7 @@
 
 Gelir ve gider takibi için geliştirilen **N-Layer** .NET backend projesi. Amaç; yarın özellik eklenirken, teknoloji değişirken veya yeni bir geliştirici katılırken geçişin kolay ve hatasız olmasıdır. Yapı **DRY** (Don't Repeat Yourself) ve katman ayrımına dayanır.
 
-Frontend (Angular): `C:\kamp-frontend\northwind` — backend ile birlikte geliştirilir.
+Frontend (Angular): `Frontend/northwind` — backend ile birlikte geliştirilir.
 
 ---
 
@@ -36,17 +36,21 @@ Frontend (Angular): `C:\kamp-frontend\northwind` — backend ile birlikte geliş
 ## Solution yapısı
 
 ```
-CashFlow.sln
-├── Core              → Ortak çekirdek (repository, Result, ValidationTool, Aspect)
-├── Entities          → Category, Transaction, DTO'lar
-├── DataAccess        → I*Dal, Ef*Dal, CashFlowContext
-├── Business          → I*Service, *Manager, Validators, Messages, AutofacBusinessModule
-└── WebAPI            → HTTP API (controller / DI bağlantısı geliştirilecek)
+CashFlow
+├── Backend
+│   ├── CashFlow.sln
+│   ├── Core              → Ortak çekirdek
+│   ├── Entities          → Category, Transaction, User ve DTO'lar
+│   ├── DataAccess        → DAL sınıfları, CashFlowContext ve Migrations
+│   ├── Business          → Manager, validator, Messages ve Autofac
+│   └── WebAPI            → HTTP API, JWT ve controller'lar
+└── Frontend
+    └── northwind         → Angular kullanıcı arayüzü
 ```
 
 **Bağımlılık yönü:**
 
-`WebAPI → Business → DataAccess → Entities → Core`
+`Backend/WebAPI → Backend/Business → Backend/DataAccess → Backend/Entities → Backend/Core`
 
 `Core` başka projelere referans vermez; her projede taşınabilir ortak katmandır.
 
@@ -75,24 +79,47 @@ CashFlow.sln
 ## Derleme
 
 ```bash
-dotnet build CashFlow.sln
+dotnet build Backend/CashFlow.sln
 ```
+
+Angular frontend'i çalıştırmak için:
+
+```bash
+cd Frontend/northwind
+npm install
+ng serve
+```
+
+Backend geliştirme ayarları için `Backend/WebAPI/appsettings.Development.example.json`
+dosyasını `appsettings.Development.json` adıyla kopylayıp PostgreSQL parolasını
+ve JWT anahtarını yerel olarak doldurun.
 
 Tek proje:
 
 ```bash
-dotnet build Business/Business.csproj
+dotnet build Backend/Business/Business.csproj
 ```
 
 ---
 
 ## Veritabanı
 
-Bağlantı bilgisi şu an `DataAccess/EntityFramework/Context` ve `WebAPI/appsettings.json` üzerinden yönetilir.
+Bağlantı bilgisi `Backend/DataAccess/EntityFramework/Context` ve
+`Backend/WebAPI/appsettings.Development.json` üzerinden yönetilir.
 
 > Geliştirme sırasında bağlantı bilgilerini kaynağa gömmek yerine ileride `appsettings.json` / kullanıcı sırları tercih edilmelidir. Gerçek şifreleri public repo’ya koymayın.
 
-Migration ve DB oluşturma adımları henüz dokümante / tamamlanmamış olabilir; WebAPI ayağa kalkınca netleştirilecektir.
+Migration dosyaları `Backend/DataAccess/Migrations` klasöründe bulunur.
+
+Yerel geliştirme için `Backend/WebAPI/appsettings.Development.example.json`
+dosyası `appsettings.Development.json` adıyla kopyalanmalı ve yerel bilgiler
+bu dosyaya yazılmalıdır. Bu dosya Git tarafından izlenmez.
+
+```bash
+dotnet ef database update \
+  --project Backend/DataAccess \
+  --startup-project Backend/WebAPI
+```
 
 ---
 
@@ -100,12 +127,12 @@ Migration ve DB oluşturma adımları henüz dokümante / tamamlanmamış olabil
 
 | Katman | Durum |
 |--------|--------|
-| Core | Hazır (repository, Result, validation/aspect altyapısı) |
-| Entities | Category, Transaction, BalanceDto |
-| DataAccess | Context + Ef DAL’lar |
-| Business | Manager, validator, Messages, Autofac modülü |
-| WebAPI | Solution’da; Business bağlantısı ve controller’lar sırada |
-| Angular | Ayrı repo/klasör; API sonrası bağlanacak |
+| Core | Repository, Result, validation/aspect ve güvenlik altyapısı |
+| Entities | Category, Transaction, User ve DTO'lar |
+| DataAccess | Context, EF repository'leri ve migration'lar |
+| Business | Manager, auth, validator, Messages ve Autofac |
+| WebAPI | JWT destekli controller'lar ve Swagger |
+| Angular | Dashboard, auth, işlem/kategori ekranları ve grafik |
 
 ---
 
@@ -120,7 +147,7 @@ Migration ve DB oluşturma adımları henüz dokümante / tamamlanmamış olabil
 
 ## Katkı / çalışma disiplini
 
-1. Önce plan (hangi dosya, ne değişecek), sonra onay, sonra kod.
+1. Önce plan (hangi dosya, ne değişecek), sonra kod.
 2. İş kuralı → Business; veri erişimi → DataAccess; ortak altyapı → Core.
 3. Kullanıcı mesajları → `Messages`; hard-coded string tekrarlama.
 4. Katmanları kirletme (Manager’da SQL, Controller’da iş kuralı yok).

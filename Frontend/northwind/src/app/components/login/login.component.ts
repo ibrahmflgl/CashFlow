@@ -1,0 +1,67 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { getErrorMessage } from '../../services/message.helper';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.css'
+})
+export class LoginComponent {
+  errorMessage = '';
+  loading = false;
+
+  form = this.formBuilder.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]]
+  });
+
+  constructor(
+    private formBuilder: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
+  submit(): void {
+    this.errorMessage = '';
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.errorMessage = 'E-posta ve şifreyi kontrol edin.';
+      return;
+    }
+
+    this.loading = true;
+    const value = this.form.getRawValue();
+
+    this.authService.login({
+      email: value.email ?? '',
+      password: value.password ?? ''
+    }).subscribe({
+      next: (response) => {
+        this.loading = false;
+        if (!response.success || !response.data) {
+          this.errorMessage = response.message || 'Giriş başarısız.';
+          return;
+        }
+
+        this.authService.saveToken(response.data);
+        this.router.navigateByUrl('/');
+      },
+      error: (error) => {
+        this.loading = false;
+        this.errorMessage = getErrorMessage(error);
+      }
+    });
+  }
+
+  invalid(controlName: string): boolean {
+    const control = this.form.get(controlName);
+    return !!control && control.invalid && control.touched;
+  }
+}

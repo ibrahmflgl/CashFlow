@@ -285,6 +285,10 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Local application settings may contain database passwords or JWT keys.
+**/appsettings.Development.json
+**/appsettings.Local.json
+
 # Visual Studio 6 build log
 *.plg
 

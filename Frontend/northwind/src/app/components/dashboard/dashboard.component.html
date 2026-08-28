@@ -1,0 +1,93 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Genel bakış</p>
+      <h1>Nakit özeti</h1>
+    </div>
+    <a class="btn primary" routerLink="/transactions">Yeni işlem</a>
+  </header>
+
+  <p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="summary-grid">
+    <article class="stat income">
+      <span>Toplam gelir</span>
+      <strong>{{ balance.totalIncome | number:'1.2-2':'tr-TR' }} ₺</strong>
+    </article>
+    <article class="stat expense">
+      <span>Toplam gider</span>
+      <strong>{{ balance.totalExpense | number:'1.2-2':'tr-TR' }} ₺</strong>
+    </article>
+    <article class="stat" [class.positive]="balance.balance >= 0" [class.negative]="balance.balance < 0">
+      <span>Kalan bakiye</span>
+      <strong>{{ balance.balance | number:'1.2-2':'tr-TR' }} ₺</strong>
+    </article>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Aylık gelir – gider</h2>
+      <span class="muted">Son 6 ay</span>
+    </div>
+
+    <div class="chart" *ngIf="monthlySummary.length > 0">
+      <div class="chart-bars">
+        <div class="chart-group" *ngFor="let item of monthlySummary">
+          <div class="bars">
+            <div
+              class="bar income"
+              [style.height.px]="barHeight(item.totalIncome)"
+              [title]="'Gelir: ' + item.totalIncome"
+            ></div>
+            <div
+              class="bar expense"
+              [style.height.px]="barHeight(item.totalExpense)"
+              [title]="'Gider: ' + item.totalExpense"
+            ></div>
+          </div>
+          <span class="chart-label">{{ item.monthLabel }}</span>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <span class="legend income">Gelir</span>
+        <span class="legend expense">Gider</span>
+      </div>
+    </div>
+
+    <p class="muted" *ngIf="!loading && monthlySummary.length === 0">Grafik için henüz veri yok.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Son işlemler</h2>
+      <a routerLink="/transactions">Tümünü gör</a>
+    </div>
+
+    <p class="muted" *ngIf="!loading && transactions.length === 0">Henüz işlem yok. İlk gelir veya gider kaydını ekleyin.</p>
+
+    <table *ngIf="transactions.length > 0">
+      <thead>
+        <tr>
+          <th>Tarih</th>
+          <th>Açıklama</th>
+          <th>Kategori</th>
+          <th>Tip</th>
+          <th class="num">Tutar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of transactions">
+          <td>{{ item.transactionDate | date:'dd.MM.yyyy' }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ categoryName(item.categoryId) }}</td>
+          <td>
+            <span class="pill" [class.income]="item.type === 'Income'" [class.expense]="item.type === 'Expense'">
+              {{ typeLabel(item.type) }}
+            </span>
+          </td>
+          <td class="num">{{ item.amount | number:'1.2-2':'tr-TR' }} ₺</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>

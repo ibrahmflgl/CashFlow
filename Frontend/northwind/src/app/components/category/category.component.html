@@ -1,0 +1,76 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Tanımlar</p>
+      <h1>Gelir ve gider kategorileri</h1>
+    </div>
+  </header>
+
+  <p class="alert success" *ngIf="message">{{ message }}</p>
+  <p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <section class="panel">
+    <h2>{{ editingId ? 'Kategoriyi güncelle' : 'Yeni kategori' }}</h2>
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Ad
+        <input type="text" formControlName="name" maxlength="50" />
+        <small class="field-error" *ngIf="invalid('name')">Kategori adı en az 2 karakter olmalıdır.</small>
+      </label>
+      <label>
+        Tip
+        <select formControlName="type">
+          <option value="Income">Gelir</option>
+          <option value="Expense">Gider</option>
+        </select>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" formControlName="isActive" />
+        Aktif
+      </label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">{{ editingId ? 'Güncelle' : 'Kaydet' }}</button>
+        <button class="btn ghost" type="button" *ngIf="editingId" (click)="resetForm()">Vazgeç</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Kategori listesi</h2>
+      <div class="chip-row">
+        <button type="button" class="chip" [class.active]="typeFilter === ''" (click)="setTypeFilter('')">Tümü</button>
+        <button type="button" class="chip" [class.active]="typeFilter === 'Income'" (click)="setTypeFilter('Income')">Gelir</button>
+        <button type="button" class="chip" [class.active]="typeFilter === 'Expense'" (click)="setTypeFilter('Expense')">Gider</button>
+      </div>
+    </div>
+
+    <p class="muted" *ngIf="!loading && filteredCategories.length === 0">Kategori bulunamadı.</p>
+
+    <table *ngIf="filteredCategories.length > 0">
+      <thead>
+        <tr>
+          <th>Ad</th>
+          <th>Tip</th>
+          <th>Durum</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of filteredCategories">
+          <td>{{ category.name }}</td>
+          <td>
+            <span class="pill" [class.income]="category.type === 'Income'" [class.expense]="category.type === 'Expense'">
+              {{ typeLabel(category.type) }}
+            </span>
+          </td>
+          <td>{{ category.isActive ? 'Aktif' : 'Pasif' }}</td>
+          <td class="actions">
+            <button class="link" type="button" (click)="edit(category)">Düzenle</button>
+            <button class="link danger" type="button" (click)="remove(category)">Sil</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>

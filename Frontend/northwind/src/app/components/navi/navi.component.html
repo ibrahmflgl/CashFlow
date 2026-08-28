@@ -1,0 +1,22 @@
+<header class="topbar" *ngIf="!hideNav">
+  <a class="brand" routerLink="/">
+    <span class="brand-mark">CF</span>
+    <span>
+      <strong>CashFlow</strong>
+      <small>Gelir ve gider takibi</small>
+    </span>
+  </a>
+
+  <nav class="nav-links" *ngIf="isAuthenticated">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Özet</a>
+    <a routerLink="/transactions" routerLinkActive="active">İşlemler</a>
+    <a routerLink="/categories" routerLinkActive="active">Kategoriler</a>
+  </nav>
+
+  <div class="nav-right">
+    <p class="today">{{ todayLabel }}</p>
+    <button class="btn ghost logout-btn" type="button" *ngIf="isAuthenticated" (click)="logout()">
+      Çıkış
+    </button>
+  </div>
+</header>

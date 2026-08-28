@@ -1,0 +1,32 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">CashFlow</p>
+    <h1>Giriş yap</h1>
+    <p class="muted">Hesabınla devam et</p>
+
+    <p class="alert error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        E-posta
+        <input type="email" formControlName="email" autocomplete="email" />
+        <small class="field-error" *ngIf="invalid('email')">Geçerli bir e-posta girin.</small>
+      </label>
+
+      <label>
+        Şifre
+        <input type="password" formControlName="password" autocomplete="current-password" />
+        <small class="field-error" *ngIf="invalid('password')">Şifre en az 6 karakter olmalı.</small>
+      </label>
+
+      <button class="btn primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Giriş yapılıyor...' : 'Giriş yap' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Hesabın yok mu?
+      <a routerLink="/register">Kayıt ol</a>
+    </p>
+  </div>
+</section>
